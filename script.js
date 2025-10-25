@@ -235,11 +235,6 @@ const options = {
   year: 'numeric',
 };
 
-labelDate.textContent = new Intl.DateTimeFormat(
-  currentAccount.locale,
-  options
-).format(now);
-
 const stertLogOutTimer = function () {
   let time = 120;
 
@@ -279,6 +274,11 @@ btnLogin.addEventListener('click', function (e) {
     }`;
     containerApp.style.opacity = 100;
 
+    labelDate.textContent = new Intl.DateTimeFormat(
+      currentAccount.locale,
+      options
+    ).format(now);
+
     // clear input fields
 
     inputLoginUsername.value = inputLoginPin.value = '';
@@ -286,7 +286,7 @@ btnLogin.addEventListener('click', function (e) {
     inputLoginPin.blur();
 
     if (timer) clearInterval(timer);
-    timer =  stertLogOutTimer();
+    timer = stertLogOutTimer();
 
     updateUI(currentAccount);
   }
@@ -329,12 +329,9 @@ btnLoan.addEventListener('click', function (e) {
 
   inputLoanAmount.value = '';
 
-   clearInterval(timer);
-    timer = stertLogOutTimer();
-
+  clearInterval(timer);
+  timer = stertLogOutTimer();
 });
-
-
 
 btnTransfer.addEventListener('click', function (e) {
   e.preventDefault();
